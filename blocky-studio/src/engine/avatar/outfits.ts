@@ -7,7 +7,9 @@ export type TorsoPrint =
   | { kind: "varsity"; color: string; strip: string; trim?: string } // open jacket over a tee: strip = tee colour
   | { kind: "stripes"; color: string; color2: string; bands?: number }
   | { kind: "plaid"; color: string; color2: string }
-  | { kind: "coat"; color: string; trim: string }; // buttoned, belted coat with a collar and pockets: trim = buttons, belt, seams
+  | { kind: "coat"; color: string; trim: string } // buttoned, belted coat with a collar and pockets: trim = buttons, belt, seams
+  | { kind: "hoodie"; color: string; trim?: string }
+  | { kind: "uniform"; color: string; shirt: string; tie?: string };
 
 export type Outfit = {
   torso: TorsoPrint;
@@ -92,12 +94,39 @@ export const torsoFront = (p: TorsoPrint) =>
       g.strokeStyle = dark; for (const u of [0.1, 0.68]) g.strokeRect(u * S, 0.76 * S, 0.22 * S, 0.16 * S);                                           // pockets
       g.fillStyle = light; for (const u of [0.1, 0.68]) g.fillRect(u * S, 0.76 * S, 0.22 * S, 0.045 * S);
     }
+    if (p.kind === "hoodie") {
+      const trim = p.trim ?? "#f2efec", dark = "rgba(0,0,0,0.22)", light = "rgba(255,255,255,0.12)";
+      g.fillStyle = dark; g.beginPath(); g.moveTo(0.32 * S, 0); g.lineTo(0.5 * S, 0.18 * S); g.lineTo(0.68 * S, 0); g.closePath(); g.fill();
+      g.fillStyle = trim;
+      g.fillRect(0.42 * S, 0.08 * S, 0.025 * S, 0.24 * S);
+      g.fillRect(0.555 * S, 0.08 * S, 0.025 * S, 0.24 * S);
+      g.beginPath(); g.arc(0.432 * S, 0.33 * S, 0.02 * S, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(0.568 * S, 0.33 * S, 0.02 * S, 0, Math.PI * 2); g.fill();
+      g.fillStyle = dark;
+      g.beginPath(); g.moveTo(0.22 * S, 0.56 * S); g.lineTo(0.78 * S, 0.56 * S); g.lineTo(0.84 * S, 0.88 * S); g.lineTo(0.16 * S, 0.88 * S); g.closePath(); g.fill();
+      g.fillStyle = light; g.fillRect(0.24 * S, 0.57 * S, 0.52 * S, 0.02 * S);
+      hem(g, S, trim, 0, 1);
+    }
+    if (p.kind === "uniform") {
+      const tie = p.tie ?? "#d93848", dark = "rgba(0,0,0,0.26)";
+      g.fillStyle = p.shirt;
+      g.beginPath(); g.moveTo(0.3 * S, 0); g.lineTo(0.5 * S, 0.36 * S); g.lineTo(0.7 * S, 0); g.closePath(); g.fill();
+      g.fillStyle = tie;
+      g.beginPath(); g.moveTo(0.46 * S, 0.04 * S); g.lineTo(0.54 * S, 0.04 * S); g.lineTo(0.56 * S, 0.28 * S); g.lineTo(0.5 * S, 0.35 * S); g.lineTo(0.44 * S, 0.28 * S); g.closePath(); g.fill();
+      g.strokeStyle = dark; g.lineWidth = 0.016 * S;
+      g.beginPath(); g.moveTo(0.26 * S, 0); g.lineTo(0.5 * S, 0.38 * S); g.lineTo(0.74 * S, 0); g.stroke();
+      g.beginPath(); g.moveTo(0.5 * S, 0.38 * S); g.lineTo(0.5 * S, S); g.stroke();
+      g.fillStyle = "#e8c858";
+      for (const v of [0.5, 0.66, 0.82]) { g.beginPath(); g.arc(0.55 * S, v * S, 0.022 * S, 0, Math.PI * 2); g.fill(); }
+      g.fillStyle = "rgba(255,255,255,0.18)"; g.fillRect(0.68 * S, 0.24 * S, 0.16 * S, 0.05 * S);
+      g.strokeStyle = dark; g.strokeRect(0.68 * S, 0.24 * S, 0.16 * S, 0.16 * S);
+    }
   });
 
 export const torsoSide = (p: TorsoPrint) =>
   tex("ts" + JSON.stringify(p), 256, 256, (g) => {
     body(g, 256, p);
-    if (p.kind === "varsity") hem(g, 256, p.trim ?? "#f2efec");
+    if (p.kind === "varsity" || p.kind === "hoodie") hem(g, 256, p.trim ?? "#f2efec");
     if (p.kind === "coat") { g.fillStyle = "rgba(0,0,0,0.28)"; g.fillRect(0, 0.6 * 256, 256, 0.085 * 256); }
   });
 

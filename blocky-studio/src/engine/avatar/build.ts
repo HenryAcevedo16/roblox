@@ -71,7 +71,11 @@ export class Avatar {
     this.headMat = mat({ roughness: 0.62 });
     this.head.add(shadow(new THREE.Mesh(headGeometry(), this.headMat)));
     this.head.add(buildHair(def.hair.style, def.hair.color));
+    if (def.accessories?.glasses) this.head.add(buildGlasses(def.accessories.glasses, shadow));
+    if (def.accessories?.headphones) this.head.add(buildHeadphones(def.accessories.headphones, shadow));
     this.lean.add(this.head);
+    if (def.accessories?.scarf) this.lean.add(buildScarf(def.accessories.scarf, shadow));
+    if (def.accessories?.backpack) this.lean.add(buildBackpack(def.accessories.backpack, shadow));
     if (def.scale) this.root.scale.setScalar(def.scale);
     this.setExpression(expression);
   }
@@ -112,4 +116,84 @@ export class Avatar {
     this.shoulder[s].add(a);
     return a;
   }
+}
+
+type Sh = (m: THREE.Mesh) => THREE.Mesh;
+
+function buildGlasses(color: string, shadow: Sh): THREE.Group {
+  const g = new THREE.Group();
+  const m = mat({ color, roughness: 0.45 });
+  const lensM = new THREE.MeshStandardMaterial({ color: "#dff4ff", transparent: true, opacity: 0.22, roughness: 0.2 });
+  const y = 0.61, z = 0.615, w = 0.34, h = 0.26, t = 0.045;
+  for (const sx of [-1, 1]) {
+    const cx = sx * 0.22;
+    const addBar = (bw: number, bh: number, bd: number, px: number, py: number, pz: number) => {
+      const mesh = shadow(new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), m));
+      mesh.position.set(px, py, pz);
+      g.add(mesh);
+    };
+    addBar(w, t, t, cx, y + h / 2, z);
+    addBar(w, t, t, cx, y - h / 2, z);
+    addBar(t, h + t, t, cx - w / 2, y, z);
+    addBar(t, h + t, t, cx + w / 2, y, z);
+    addBar(t, t, 0.55, sx * (0.22 + w / 2), y, z - 0.27);
+    const lens = new THREE.Mesh(new THREE.BoxGeometry(w - t, h - t, 0.015), lensM);
+    lens.position.set(cx, y, z - 0.01);
+    g.add(lens);
+  }
+  const bridge = shadow(new THREE.Mesh(new THREE.BoxGeometry(0.14, t, t), m));
+  bridge.position.set(0, y + 0.04, z);
+  g.add(bridge);
+  return g;
+}
+
+function buildHeadphones(color: string, shadow: Sh): THREE.Group {
+  const g = new THREE.Group();
+  const m = mat({ color, roughness: 0.4 });
+  const padM = mat({ color: "#22242c", roughness: 0.85 });
+  const band = shadow(new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.055, 8, 24, Math.PI), m));
+  band.position.set(0, 0.62, 0);
+  g.add(band);
+  for (const sx of [-1, 1]) {
+    const cup = shadow(new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.14, 16), m));
+    cup.rotation.z = Math.PI / 2;
+    cup.position.set(sx * 0.65, 0.56, 0);
+    g.add(cup);
+    const pad = shadow(new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.08, 16), padM));
+    pad.rotation.z = Math.PI / 2;
+    pad.position.set(sx * 0.58, 0.56, 0);
+    g.add(pad);
+  }
+  return g;
+}
+
+function buildScarf(color: string, shadow: Sh): THREE.Group {
+  const g = new THREE.Group();
+  const m = mat({ color, roughness: 0.9 });
+  const collar = shadow(new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.3, 1.12), m));
+  collar.position.set(0, 3.92, 0);
+  g.add(collar);
+  const tail = shadow(new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.88, 0.16), m));
+  tail.position.set(0.32, 3.45, 0.55);
+  tail.rotation.z = -0.1;
+  g.add(tail);
+  return g;
+}
+
+function buildBackpack(color: string, shadow: Sh): THREE.Group {
+  const g = new THREE.Group();
+  const m = mat({ color, roughness: 0.8 });
+  const trim = mat({ color: "#222530", roughness: 0.7 });
+  const pack = shadow(new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.55, 0.6), m));
+  pack.position.set(0, 3.02, -0.78);
+  g.add(pack);
+  const flap = shadow(new THREE.Mesh(new THREE.BoxGeometry(1.56, 0.38, 0.64), trim));
+  flap.position.set(0, 3.66, -0.78);
+  g.add(flap);
+  for (const sx of [-1, 1]) {
+    const strap = shadow(new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.75, 0.12), trim));
+    strap.position.set(sx * 0.56, 3.08, 0.52);
+    g.add(strap);
+  }
+  return g;
 }

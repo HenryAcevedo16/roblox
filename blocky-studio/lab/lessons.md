@@ -7,6 +7,10 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From Blender R15 character & animation showcase (2026-12-17, see root `aprendizaje.md` and `roblox_r15_base.blend`):
+- **Use Blender R15 articulated rigs** (12 bones: `LowerTorso`/`UpperTorso`, `UpperArm`/`LowerArm`, `UpperLeg`/`LowerLeg`) with beveled smooth-plastic materials (`Roughness 0.35-0.55`, `Coat Weight 0.12-0.25`, sRGB->linear `c**2.2`) and fluid Moon-Animator-style curves (knee/elbow bends, hip sway, torso counter-twist, idle breathing, anticipation + jump + cushioned landing) instead of rigid R6 poses.
+- **Blender 5.3 API:** find shader nodes by `n.type` (`BSDF_PRINCIPLED`, `BACKGROUND`), export video via `image_settings.media_type = 'VIDEO'`, and use adjacent keyframes for hard camera cuts.
+
 From the user's 3 reference shorts (2026-12-16; target is now reference B, 49 s, 1.40 s shots, 265 wpm, captions at 66 %):
 - **Close-ups are tight:** the face fills about half the frame width. With 9:16 use camera distance 5 to 6 (adult, target y 4.7) and 4 to 4.5 (kid, target y 3.4).
 - **Insert shots of objects** (a clock, a written name, a letter, a toy) between people shots, about one in five shots.

@@ -10,12 +10,22 @@ const torso = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("stripes"), color: hex, color2: hex, bands: z.number().int().min(2).max(12).optional() }).strict(),
   z.object({ kind: z.literal("plaid"), color: hex, color2: hex }).strict(),
   z.object({ kind: z.literal("coat"), color: hex, trim: hex }).strict(),
+  z.object({ kind: z.literal("hoodie"), color: hex, trim: hex.optional() }).strict(),
+  z.object({ kind: z.literal("uniform"), color: hex, shirt: hex, tie: hex.optional() }).strict(),
 ]);
+
+export const accessoriesDef = z.object({
+  glasses: hex.optional(),
+  headphones: hex.optional(),
+  scarf: hex.optional(),
+  backpack: hex.optional(),
+}).strict();
 
 export const characterDef = z.object({
   skin: hex,
   scale: z.number().min(0.6).max(1.5).optional(),
   hair: z.object({ style: z.enum(HAIR_STYLES), color: hex }).strict(),
+  accessories: accessoriesDef.optional(),
   outfit: z.object({
     torso,
     sleeves: z.object({ color: hex, length: z.number().min(0).max(1).optional(), cuff: hex.optional() }).strict().optional(),
