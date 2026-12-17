@@ -1,0 +1,211 @@
+[
+ {
+  "n": 1,
+  "id": "01_tv",
+  "t": 0,
+  "dur": 0.97,
+  "line": "In this world,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "stage",
+  "place": "living room",
+  "camera": "close-up"
+ },
+ {
+  "n": 2,
+  "id": "02_street",
+  "t": 0.97,
+  "dur": 1.97,
+  "line": "every TV blinks at midnight.",
+  "look": "NIGHT_COOL",
+  "set": "stage",
+  "place": "town at night",
+  "camera": "wide"
+ },
+ {
+  "n": 3,
+  "id": "03_eyes",
+  "t": 2.93,
+  "dur": 2.3,
+  "line": "You see, the whole town shuts its eyes.",
+  "look": "NIGHT_COOL",
+  "set": "stage",
+  "place": "town at night",
+  "camera": "medium"
+ },
+ {
+  "n": 4,
+  "id": "04_moms",
+  "t": 5.23,
+  "dur": 0.6,
+  "line": "Moms.",
+  "look": "NIGHT_COOL",
+  "set": "stage",
+  "place": "town at night",
+  "camera": "close-up"
+ },
+ {
+  "n": 5,
+  "id": "05_dads",
+  "t": 5.83,
+  "dur": 0.63,
+  "line": "Dads.",
+  "look": "NIGHT_COOL",
+  "set": "stage",
+  "place": "town at night",
+  "camera": "close-up"
+ },
+ {
+  "n": 6,
+  "id": "06_dog",
+  "t": 6.47,
+  "dur": 1.13,
+  "line": "Even dogs.",
+  "look": "NIGHT_COOL",
+  "set": "stage",
+  "place": "town at night",
+  "camera": "close-up"
+ },
+ {
+  "n": 7,
+  "id": "07_me",
+  "t": 7.6,
+  "dur": 1.37,
+  "line": "Everyone except me.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "stage",
+  "place": "living room",
+  "camera": "close-up"
+ },
+ {
+  "n": 8,
+  "id": "08_blink",
+  "t": 8.97,
+  "dur": 1.23,
+  "line": "I blink all the time.",
+  "look": "DAY_BLUE",
+  "set": "stage",
+  "place": "town street",
+  "camera": "close-up"
+ },
+ {
+  "n": 9,
+  "id": "09_name",
+  "t": 10.2,
+  "dur": 1.07,
+  "line": "They call me Flicker.",
+  "look": "DAY_BLUE",
+  "set": "stage",
+  "place": "town street",
+  "camera": "medium"
+ },
+ {
+  "n": 10,
+  "id": "10_midnight",
+  "t": 11.27,
+  "dur": 0.83,
+  "line": "Then one night,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "stage",
+  "place": "living room",
+  "camera": "medium"
+ },
+ {
+  "n": 11,
+  "id": "11_stare",
+  "t": 12.1,
+  "dur": 1.37,
+  "line": "the blink didn't stop.",
+  "look": "NIGHT_COOL",
+  "set": "stage",
+  "place": "town at night",
+  "camera": "medium"
+ },
+ {
+  "n": 12,
+  "id": "12_red",
+  "t": 13.47,
+  "dur": 0.47,
+  "line": "Red.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "stage",
+  "place": "living room",
+  "camera": "close-up"
+ },
+ {
+  "n": 13,
+  "id": "13_blue",
+  "t": 13.93,
+  "dur": 0.6,
+  "line": "Blue.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "stage",
+  "place": "living room",
+  "camera": "close-up"
+ },
+ {
+  "n": 14,
+  "id": "14_froze",
+  "t": 14.53,
+  "dur": 1.2,
+  "line": "Everyone froze.",
+  "look": "NIGHT_COOL",
+  "set": "stage",
+  "place": "town at night",
+  "camera": "wide"
+ },
+ {
+  "n": 15,
+  "id": "15_back",
+  "t": 15.73,
+  "dur": 1,
+  "line": "So I blinked back.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "stage",
+  "place": "living room",
+  "camera": "close-up"
+ },
+ {
+  "n": 16,
+  "id": "16_once",
+  "t": 16.73,
+  "dur": 0.5,
+  "line": "Once.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "stage",
+  "place": "living room",
+  "camera": "close-up"
+ },
+ {
+  "n": 17,
+  "id": "17_twice",
+  "t": 17.23,
+  "dur": 0.7,
+  "line": "Twice.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "stage",
+  "place": "living room",
+  "camera": "close-up"
+ },
+ {
+  "n": 18,
+  "id": "18_dark",
+  "t": 17.93,
+  "dur": 1.27,
+  "line": "The screens went dark.",
+  "look": "NIGHT_COOL",
+  "set": "stage",
+  "place": "town at night",
+  "camera": "wide"
+ },
+ {
+  "n": 19,
+  "id": "19_first",
+  "t": 19.2,
+  "dur": 2.97,
+  "line": "Now the TVs blink at me first.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "stage",
+  "place": "living room",
+  "camera": "medium"
+ }
+]

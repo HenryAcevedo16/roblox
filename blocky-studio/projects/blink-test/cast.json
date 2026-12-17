@@ -1,0 +1,11 @@
+{
+  "flicker": { "skin": "#f1c9a5", "scale": 0.8, "hair": { "style": "messy", "color": "#b8401e" },
+               "outfit": { "torso": { "kind": "stripes", "color": "#f2b81c", "color2": "#fbf3dc", "bands": 5 },
+                           "sleeves": { "color": "#f2b81c" }, "legs": { "color": "#2f5fc4", "shoes": "#d8302a" } } },
+  "mom":     { "skin": "#e8c09c", "hair": { "style": "long", "color": "#5a3220" },
+               "outfit": { "torso": { "kind": "plain", "color": "#2fb59a" },
+                           "sleeves": { "color": "#2fb59a" }, "legs": { "color": "#3a3a52", "shoes": "#f2f0ee" } } },
+  "dad":     { "skin": "#d9a882", "hair": { "style": "sidePart", "color": "#2a1e18" },
+               "outfit": { "torso": { "kind": "plaid", "color": "#d8402e", "color2": "#7a1e18" },
+                           "sleeves": { "color": "#d8402e" }, "legs": { "color": "#4a5a7a", "shoes": "#1a1414" } } }
+}

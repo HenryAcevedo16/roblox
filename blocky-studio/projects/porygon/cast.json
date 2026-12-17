@@ -1,0 +1,23 @@
+{
+  "kenta":  { "skin": "#e8c3a0", "scale": 0.72, "hair": { "style": "spikyTop", "color": "#1c1a1e" },
+              "outfit": { "torso": { "kind": "plain", "color": "#f07a22" },
+                          "sleeves": { "color": "#f07a22", "cuff": "#2b3a67" }, "legs": { "color": "#2b3a67", "shoes": "#f2f0ee" } } },
+  "hana":   { "skin": "#ecc8a6", "scale": 0.68, "hair": { "style": "bob", "color": "#231c1c" },
+              "outfit": { "torso": { "kind": "stripes", "color": "#8a5cc8", "color2": "#efe4fa", "bands": 5 },
+                          "sleeves": { "color": "#8a5cc8" }, "legs": { "color": "#3a3450", "length": 0.6, "shoes": "#e85a7a" } } },
+  "mama":   { "skin": "#e2b894", "hair": { "style": "bun", "color": "#1e1a1a" },
+              "outfit": { "torso": { "kind": "coat", "color": "#2a8a80", "trim": "#e8d9a8" },
+                          "sleeves": { "color": "#2a8a80" }, "legs": { "color": "#3a3a44", "shoes": "#141826" } } },
+  "papa":   { "skin": "#d9ad88", "hair": { "style": "sidePart", "color": "#1a1818" },
+              "outfit": { "torso": { "kind": "plaid", "color": "#5a6a8a", "color2": "#2e3850" },
+                          "sleeves": { "color": "#5a6a8a" }, "legs": { "color": "#4a3e34", "shoes": "#1a1414" } } },
+  "medico": { "skin": "#c99872", "hair": { "style": "beanie", "color": "#f4f2ee" },
+              "outfit": { "torso": { "kind": "varsity", "color": "#f4f2ee", "strip": "#d83a32", "trim": "#d83a32" },
+                          "sleeves": { "color": "#f4f2ee" }, "legs": { "color": "#2a3550", "shoes": "#141826" } } },
+  "doctora":{ "skin": "#f0d0b0", "hair": { "style": "long", "color": "#3a2a22" },
+              "outfit": { "torso": { "kind": "coat", "color": "#f2f4f6", "trim": "#7ab8d8" },
+                          "sleeves": { "color": "#f2f4f6" }, "legs": { "color": "#7ab8d8", "shoes": "#f2f4f6" } } },
+  "jefe":   { "skin": "#d8b090", "hair": { "style": "sidePart", "color": "#9a9aa2" },
+              "outfit": { "torso": { "kind": "coat", "color": "#1f2a48", "trim": "#d8c060" },
+                          "sleeves": { "color": "#1f2a48" }, "legs": { "color": "#1f2a48", "shoes": "#0e0e12" } } }
+}
