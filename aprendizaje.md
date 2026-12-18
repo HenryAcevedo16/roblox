@@ -68,3 +68,15 @@ Hornear/interpolar curvas suaves (`smoothstep`, `sin`/`cos` con desfases cada 2 
   - **Huesos hacia arriba** (`Root`, `LowerTorso`, `UpperTorso`, `Head`, donde `tail.z > head.z`): tienen eje local `+Y` = **arriba (`+Z` mundo)** y `+Z` = **adelante (`-Y` mundo)**.
     - El rebote vertical y el salto de `Root` van en **`Root.location[1]`** (eje local `Y`), **no** en `location[2]`.
     - La torsión/giro (`yaw`) de torso/cabeza va en **`rotation_euler[1]`** (`Y`) y la inclinación lateral (`roll`) en **`rotation_euler[2]`** (`Z`).
+
+
+---
+
+## 5. Lecciones de "Don't Lose Your Shadow" v3 (2026-12-18)
+- **Encuadre 9:16 sin cortes:** lente de 24 mm + solver automático de distancia por plano (envolvente completa de cada personaje: pies, sombrero, brazos) y verificación `world_to_camera_view` en inicio/medio/final de cada plano. Objetivo: 0 alertas.
+- **Caminata sin efecto caminadora ni "moonwalk":** la orientación siempre se calcula con `atan2(dx, -dy)` según la dirección real de avance; la fase del paso se calcula por distancia recorrida (1.34 m por ciclo caminando, 2.05 m corriendo), sin `max(1.0, ciclos)`. Para retroceder usar `step_back` (mira al frente, pasos hacia atrás).
+- **Paralaje:** el objetivo de cámara no sigue 100 % al personaje (se ancla ~68 % al punto medio) para que se le vea cruzar el cuadro.
+- **Cero traspasos:** carriles separados, formación fija en V para grupos y detector de colisiones cuadro a cuadro (radio 0.68 × escala) contra personajes y vehículos.
+- **Cuerdas/objetos que unen personajes:** calcular los extremos con la matriz evaluada del hueso (`arm.matrix_world @ pose.bones[...].tail`), nunca con offsets fijos.
+- **Render rápido en EEVEE 5.3 sin GPU dedicada:** hornear biseles en la malla (bmesh), sombras solo en el sol principal, 3–4 muestras, y 4 procesos de Blender en paralelo por rangos de cuadros + `ffmpeg concat`.
+- **FFmpeg 9:** `-vsync` ya no existe; usar `-fps_mode vfr` y `-update 1` para guardar una sola imagen.

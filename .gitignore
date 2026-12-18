@@ -1,3 +1,6 @@
 node_modules/
 .venv/
 __pycache__/
+*.blend1
+blocky-studio/projects/dont-lose-your-shadow/chunks/
+blocky-studio/projects/dont-lose-your-shadow/render_raw.mp4
