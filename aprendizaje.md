@@ -16,7 +16,7 @@ Para evitar el movimiento rígido de bloques de una sola pieza (R6), dividir sie
 | `LowerTorso` | `Root` | `1.00` | `1.32` | Cadera, balanceo lateral (`hip sway`) y cinturón |
 | `UpperTorso` | `LowerTorso` | `1.32` | `2.00` | Pecho, contratorsión al caminar, respiración y mochila |
 | `Head` | `UpperTorso` | `2.00` | `2.62` | Cabeza, inclinación y seguimiento de mirada |
-| `UpperArm_L / R` | `UpperTorso` | `±0.75, 1.96` | `±0.75, 1.48` | Hombro y brazo superior |
+| `UpperArm_L / R` | `UpperTorso` | `±0.75, 1.82` | `±0.75, 1.48` | Hombro (centro articular para evitar huecos al levantar el brazo) y brazo superior |
 | `LowerArm_L / R` | `UpperArm_L / R` | `±0.75, 1.48` | `±0.75, 1.00` | **Codo**, antebrazo, puño y mano |
 | `UpperLeg_L / R` | `LowerTorso` | `±0.25, 1.00` | `±0.25, 0.50` | Cadera y muslo |
 | `LowerLeg_L / R` | `UpperLeg_L / R` | `±0.25, 0.50` | `±0.25, 0.00` | **Rodilla**, espinilla y zapatilla con suela |
@@ -59,3 +59,12 @@ Hornear/interpolar curvas suaves (`smoothstep`, `sin`/`cos` con desfases cada 2 
 - **Exportar MP4 en Blender 5.3:** usar `scene.render.image_settings.media_type = 'VIDEO'` (ya no existe `file_format = 'FFMPEG'`), con `ffmpeg.format = 'MPEG4'` y `ffmpeg.codec = 'H264'`.
 - **Cortes secos de cámara en Blender 5.3:** `action.fcurves` cambió por el sistema de capas de animación; para cortes instantáneos, colocar keyframes en cuadros adyacentes (ej. `90` y `91`).
 - **Tiempos de render EEVEE:** usar `720×1280` y `taa_render_samples = 8` para pruebas rápidas, y `1080×1920` con `16` muestras para el render final.
+- **Ejes locales de huesos en Blender (CRÍTICO — evitar brazos/piernas al revés):**
+  - El personaje mira hacia `-Y` (`+X` = izquierda `_L`, `-X` = derecha `_R`, `+Z` = arriba).
+  - **Huesos hacia abajo** (`UpperArm`, `LowerArm`, `UpperLeg`, `LowerLeg`, donde `head.z > tail.z`): tienen eje local `+Y` apuntando hacia **abajo (`-Z`)** y `+Z` hacia **atrás (`+Y`)**. Por regla de la mano derecha:
+    - **`rot_x` negativo (`-θ`)** mueve la extremidad hacia **adelante / arriba** (saludo `-125°`, salto `-154°`, flexión natural de codo `-14°` a `-42°`, muslo hacia adelante).
+    - **`rot_x` positivo (`+θ`)** mueve hacia **atrás** (brazos atrás en anticipación, flexión natural de rodilla `+48°` a `+64°`).
+    - **`rot_y`** es torsión axial sobre el propio brazo (NO abrir los brazos). Para abrir brazos lateralmente y agitar la mano al saludar, usar **`rot_z`** con modo **`rotation_mode = 'ZXY'`** (`+Z` abre `UpperArm_R` hacia `-X`; `-Z` abre `UpperArm_L` hacia `+X`).
+  - **Huesos hacia arriba** (`Root`, `LowerTorso`, `UpperTorso`, `Head`, donde `tail.z > head.z`): tienen eje local `+Y` = **arriba (`+Z` mundo)** y `+Z` = **adelante (`-Y` mundo)**.
+    - El rebote vertical y el salto de `Root` van en **`Root.location[1]`** (eje local `Y`), **no** en `location[2]`.
+    - La torsión/giro (`yaw`) de torso/cabeza va en **`rotation_euler[1]`** (`Y`) y la inclinación lateral (`roll`) en **`rotation_euler[2]`** (`Z`).

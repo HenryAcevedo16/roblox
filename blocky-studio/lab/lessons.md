@@ -7,9 +7,11 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
-From Blender R15 character & animation showcase (2026-12-17, see root `aprendizaje.md` and `roblox_r15_base.blend`):
-- **Use Blender R15 articulated rigs** (12 bones: `LowerTorso`/`UpperTorso`, `UpperArm`/`LowerArm`, `UpperLeg`/`LowerLeg`) with beveled smooth-plastic materials (`Roughness 0.35-0.55`, `Coat Weight 0.12-0.25`, sRGB->linear `c**2.2`) and fluid Moon-Animator-style curves (knee/elbow bends, hip sway, torso counter-twist, idle breathing, anticipation + jump + cushioned landing) instead of rigid R6 poses.
-- **Blender 5.3 API:** find shader nodes by `n.type` (`BSDF_PRINCIPLED`, `BACKGROUND`), export video via `image_settings.media_type = 'VIDEO'`, and use adjacent keyframes for hard camera cuts.
+From Blender R15 character & animation showcase (2026-12-17, see root `aprendizaje.md`, `roblox_r15_base.blend`, and `dont_lose_your_shadow.blend`):
+- **Use Blender R15 articulated rigs** (12 bones: `LowerTorso`/`UpperTorso`, `UpperArm`/`LowerArm`, `UpperLeg`/`LowerLeg`) with beveled smooth-plastic materials (`Roughness 0.35-0.55`, `Coat Weight 0.12-0.25`, sRGB->linear `c**2.2`) and fluid Moon-Animator-style curves instead of rigid R6 poses.
+- **Blender R15 bone-local axes (CRITICAL):** downward limbs (`UpperArm`/`LowerArm`/`UpperLeg`/`LowerLeg`) have `+Y` down and `+Z` back, so use `rotation_mode='ZXY'` on arms with `-rot_x` forward/up, `+rot_z` right outward / `-rot_z` left outward, `-rot_x` natural forward elbow bend, `+rot_x` backward knee bend, shoulder pivot at `z=1.82`, and `Root.location[1]` for vertical bounce/jump.
+- **Never walk in place (treadmill effect):** pair every walk/run cycle with synchronized `arm.location` translation (`anim_travel`, stride matched to actual distance), keep crowds/vehicles/props moving in frame, and cut every ~1.5 s (65+ shots per 2 min) with active tracking cameras.
+- **Blender 5.3 API:** find shader nodes by `n.type` (`BSDF_PRINCIPLED`, `BACKGROUND`), set `mat.surface_render_method = 'BLENDED'` for smooth translucent cones/glass, export video via `image_settings.media_type = 'VIDEO'`, and use adjacent keyframes for hard camera cuts.
 
 From the user's 3 reference shorts (2026-12-16; target is now reference B, 49 s, 1.40 s shots, 265 wpm, captions at 66 %):
 - **Close-ups are tight:** the face fills about half the frame width. With 9:16 use camera distance 5 to 6 (adult, target y 4.7) and 4 to 4.5 (kid, target y 3.4).
